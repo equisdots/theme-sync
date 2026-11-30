@@ -97,7 +97,7 @@ scripts/check.sh
 It runs:
 
 - `python3 -m compileall -q themesync`.
-- `python3 -m unittest discover -s tests -t .` (104 tests: colour maths,
+- `python3 -m unittest discover -s tests -t .` (115 tests: colour maths,
   palette loading and selection, atomic writes, block stripping, binary lookup,
   `Env` helpers, and the runner's availability, selection, failure isolation
   and listing contracts).

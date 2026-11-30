@@ -3,6 +3,16 @@
 All notable changes to the equisdots theme-sync engine are documented here.
 Dates use YYYY-MM-DD.
 
+## [2026-11-30]
+
+### Fixed
+- **nvim**: `palettes.lua` wrote palette slugs as bare Lua keys, so numeric
+  (`3024`) and hyphenated (`atelier-dune`) slugs produced invalid Lua and nvim
+  failed on startup with `'}' expected (to close '{' at line 1) near '='`.
+  Slugs are now emitted as quoted keys with escaped strings (colors too), and
+  the generated `palettes.lua`/`theme.lua` are covered by tests that compile
+  them with `luac -p`.
+
 ## [2026-11-09]
 
 ### Fixed
