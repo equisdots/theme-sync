@@ -16,6 +16,15 @@ DESCRIPTION = "palettes.lua + active-theme bootstrap"
 NVIM_REL = ".config/nvim"
 
 
+def _lua_string(value) -> str:
+    """Escape a value for a double-quoted Lua string literal."""
+    text = str(value)
+    return (text.replace("\\", "\\\\")
+                .replace('"', '\\"')
+                .replace("\n", "\\n")
+                .replace("\r", "\\r"))
+
+
 def available(env) -> bool:
     nvim = env.home / NVIM_REL
     return (nvim / "lua/themes").is_dir() and (nvim / "lua/config").is_dir()
@@ -30,11 +39,12 @@ def apply(env) -> list:
         slug = pal.get("slug") or "?"
         b = pal.get("base16") or {}
         bg, fg = palette_bg_fg(pal)
-        lines = ["  %s = {" % slug]
+        lines = ['  ["%s"] = {' % _lua_string(slug)]
         for i in range(16):
-            lines.append('    color%d = "%s",' % (i, b.get("color%d" % i, "#000000")))
-        lines.append('    background = "%s",' % bg)
-        lines.append('    foreground = "%s",' % fg)
+            lines.append('    color%d = "%s",'
+                         % (i, _lua_string(b.get("color%d" % i, "#000000"))))
+        lines.append('    background = "%s",' % _lua_string(bg))
+        lines.append('    foreground = "%s",' % _lua_string(fg))
         lines.append("  },")
         entries.append("\n".join(lines))
 
